@@ -1,26 +1,246 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Boomerang";
+  src:
+    url("/fonts/Boomerang.woff2") format("woff2"),
+    url("/fonts/Boomerang.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --brand-green: #259821;
+  --brand-green-mid: #4aa147;
+  --brand-green-soft: #4e9f45;
+  --brand-green-heading: #278c4a;
+  --brand-green-dark: #187115;
+  --brand-teal: #20aab4;
+  --brand-teal-line: #4dbbc3;
+  --brand-blue: #007dc3;
+  --brand-gold: #f1ae2d;
+  --brand-orange: #dd4b2e;
+  --brand-brown: #763d2c;
+  --brand-ink: #343434;
+  --brand-body: #636362;
+  --brand-muted: #6d6e71;
+  --brand-footer-bg: #f8f8f8;
+  --brand-ticker-bg: #f7f7f7;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #343434;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-heritage-green: #259821;
+  --color-heritage-green-mid: #4aa147;
+  --color-heritage-green-dark: #187115;
+  --color-heritage-heading: #278c4a;
+  --color-heritage-teal: #20aab4;
+  --color-heritage-blue: #007dc3;
+  --color-heritage-gold: #f1ae2d;
+  --color-heritage-orange: #dd4b2e;
+  --font-sans: var(--font-lato), "Lato", Arial, sans-serif;
+  --font-roboto: var(--font-roboto), "Roboto", Arial, sans-serif;
+  --font-display: "Boomerang", var(--font-lato), cursive, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-lato), "Lato", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-boomerang {
+  font-family: "Boomerang", var(--font-lato), cursive, sans-serif;
+  font-weight: 400;
+}
+
+.font-roboto {
+  font-family: var(--font-roboto), "Roboto", Arial, sans-serif;
+}
+
+/* Signature Heritage Pill Button */
+.heritage-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff;
+  background: #259821;
+  padding: 9px 14px 9px 26px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.heritage-btn::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: #187115;
+  border-radius: 9999px;
+  right: 18%;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.5s ease;
+  z-index: 0;
+}
+
+.heritage-btn:hover::before {
+  transform: translateY(-50%) scale(22);
+}
+
+.heritage-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+.heritage-btn .heritage-btn-bar {
+  width: 0;
+  height: 1px;
+  background: #ffffff;
+  transition: width 0.25s ease;
+  display: inline-block;
+}
+
+.heritage-btn:hover .heritage-btn-bar {
+  width: 18px;
+}
+
+.heritage-btn .heritage-btn-arrow {
+  width: 25px;
+  height: 25px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #259821;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.heritage-btn:hover .heritage-btn-arrow {
+  color: #187115;
+  transform: translateX(2px);
+}
+
+/* Marquee ticker animation */
+@keyframes heritage-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.heritage-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: heritage-marquee 32s linear infinite;
+}
+
+.heritage-marquee-wrap:hover .heritage-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle shake animation on festive widget toggle */
+@keyframes heritage-shake {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+.heritage-pulse-icon {
+  animation: heritage-shake 2.4s ease-in-out infinite;
+}
+
+/* Our Goodness pastel gradient cards matching heritagefoods.in */
+.goodness-card-purple {
+  background: linear-gradient(180deg, rgba(110, 69, 143, 0.11) 0%, #ffffff 100%);
+  border: 1px solid #efe8e1;
+}
+
+.goodness-card-cream {
+  background: linear-gradient(180deg, #fff7ef 0%, #ffffff 100%);
+  border: 1px solid #efe8e1;
+}
+
+.goodness-card-blue {
+  background: linear-gradient(180deg, rgba(10, 77, 123, 0.11) 0%, #ffffff 100%);
+  border: 1px solid #efe8e1;
+}
+
+.goodness-card-green {
+  background: linear-gradient(180deg, rgba(43, 93, 38, 0.11) 0%, #ffffff 100%);
+  border: 1px solid #efe8e1;
+}
+
+.goodness-card-pink {
+  background: linear-gradient(180deg, rgba(247, 142, 175, 0.13) 0%, #ffffff 100%);
+  border: 1px solid #efe8e1;
+}
+
+.goodness-card-yellow {
+  background: linear-gradient(180deg, rgba(253, 197, 11, 0.13) 0%, #ffffff 100%);
+  border: 1px solid #efe8e1;
+}
+
+/* Smooth fade-in for carousel slides and reveals */
+@keyframes heritage-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: heritage-fade-up 0.65s ease-out both;
+}
+
+/* Subtle section heading divider lines for Happiness section */
+.happiness-title-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.happiness-title-wrap::before,
+.happiness-title-wrap::after {
+  content: "";
+  height: 1px;
+  background: #4dbbc3;
+  flex: 1;
+  max-width: 280px;
+}
+
+@media (max-width: 640px) {
+  .happiness-title-wrap::before,
+  .happiness-title-wrap::after {
+    max-width: 60px;
+  }
 }
