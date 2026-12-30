@@ -93,7 +93,7 @@ export default function SiteHeader() {
                 Corporate <ChevronDown />
               </button>
               {openMenu === "corporate" && (
-                <div className="absolute left-0 top-full pt-0.5 z-50">
+                <div className="absolute left-0 top-full pt-0.5 z-50 animate-dropdown">
                   <div className="w-60 bg-white border border-gray-100 rounded-md shadow-xl py-2">
                     {CORPORATE_NAV.map((item) => (
                       <Link
@@ -123,7 +123,7 @@ export default function SiteHeader() {
                 Business Verticals <ChevronDown />
               </button>
               {openMenu === "verticals" && (
-                <div className="absolute left-0 top-full pt-0.5 z-50">
+                <div className="absolute left-0 top-full pt-0.5 z-50 animate-dropdown">
                   <div className="w-56 bg-white border border-gray-100 rounded-md shadow-xl py-2">
                     <div className="group/sub relative">
                       <Link
@@ -187,7 +187,7 @@ export default function SiteHeader() {
                 Products <ChevronDown />
               </Link>
               {openMenu === "products" && (
-                <div className="absolute left-0 right-0 top-full pt-0 z-50">
+                <div className="absolute left-0 right-0 top-full pt-0 z-50 animate-dropdown">
                   <div className="max-w-[1160px] mx-auto bg-white border border-gray-100 rounded-b-xl shadow-2xl overflow-hidden grid grid-cols-12 min-h-[360px]">
                     {/* Category Tabs */}
                     <div className="col-span-3 bg-[#f8faf8] border-r border-gray-100 py-3">
@@ -275,7 +275,7 @@ export default function SiteHeader() {
                 Investors <ChevronDown />
               </Link>
               {openMenu === "investors" && (
-                <div className="absolute left-0 right-0 top-full z-50">
+                <div className="absolute left-0 right-0 top-full z-50 animate-dropdown">
                   <div className="max-w-[1160px] mx-auto bg-white border border-gray-100 rounded-b-xl shadow-2xl p-6">
                     <div className="grid grid-cols-3 gap-6">
                       {INVESTOR_GROUPS.map((group) => (
@@ -317,7 +317,7 @@ export default function SiteHeader() {
                 Subsidiaries <ChevronDown />
               </button>
               {openMenu === "subsidiaries" && (
-                <div className="absolute right-0 top-full pt-0.5 z-50">
+                <div className="absolute right-0 top-full pt-0.5 z-50 animate-dropdown">
                   <div className="w-64 bg-white border border-gray-100 rounded-md shadow-xl py-2">
                     <Link
                       href="/corporate/about_us#subsidiaries"

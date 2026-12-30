@@ -4,6 +4,8 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FestiveWidget from "@/components/FestiveWidget";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
+import BackToTop from "@/components/BackToTop";
 
 const lato = Lato({
   subsets: ["latin"],
@@ -48,9 +50,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${lato.variable} ${roboto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#343434]">
+        <ScrollProgressBar />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <BackToTop />
         <FestiveWidget />
       </body>
     </html>

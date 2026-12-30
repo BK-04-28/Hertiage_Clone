@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { MILK_SLIDES } from "@/lib/data";
 import HeritageButton from "./HeritageButton";
+import ShimmerImage from "./ShimmerImage";
 
 export default function MilkCarousel() {
   const [active, setActive] = useState(0);
@@ -23,7 +24,7 @@ export default function MilkCarousel() {
 
   return (
     <section
-      className="relative w-full overflow-hidden transition-all duration-500"
+      className="relative w-full overflow-hidden transition-[background-image] duration-700"
       style={{
         backgroundImage: `url('${slide.bgImage}')`,
         backgroundSize: "cover",
@@ -69,11 +70,12 @@ export default function MilkCarousel() {
             {slide.leftSpecs.map((spec) => (
               <div
                 key={spec.label}
-                className="flex items-center gap-3 md:flex-row-reverse md:text-right"
+                className="flex items-center gap-3 md:flex-row-reverse md:text-right transition-transform duration-300 hover:scale-105"
               >
                 <img
                   src={spec.icon}
                   alt=""
+                  loading="lazy"
                   className="w-11 h-11 object-contain shrink-0"
                 />
                 <h5 className="text-[17px] md:text-[18px] font-semibold text-[#636362] m-0">
@@ -83,22 +85,29 @@ export default function MilkCarousel() {
             ))}
           </div>
 
-          {/* Center Product Image */}
+          {/* Center Product Image with gentle float & shimmer */}
           <div className="md:col-span-6 flex items-center justify-center order-1 md:order-2">
-            <img
-              src={slide.productImage}
-              alt={slide.name}
-              className="max-h-[300px] sm:max-h-[340px] w-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.03]"
-            />
+            <div className="animate-float-slow max-w-[340px] w-full flex justify-center">
+              <ShimmerImage
+                src={slide.productImage}
+                alt={slide.name}
+                wrapperClassName="rounded-xl flex items-center justify-center"
+                className="max-h-[300px] sm:max-h-[340px] w-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.04]"
+              />
+            </div>
           </div>
 
           {/* Right Specs */}
           <div className="md:col-span-3 flex md:flex-col items-center justify-center md:items-start gap-6 order-3">
             {slide.rightSpecs.map((spec) => (
-              <div key={spec.label} className="flex items-center gap-3 text-left">
+              <div
+                key={spec.label}
+                className="flex items-center gap-3 text-left transition-transform duration-300 hover:scale-105"
+              >
                 <img
                   src={spec.icon}
                   alt=""
+                  loading="lazy"
                   className="w-11 h-11 object-contain shrink-0"
                 />
                 <h5 className="text-[17px] md:text-[18px] font-semibold text-[#636362] m-0">
@@ -114,11 +123,12 @@ export default function MilkCarousel() {
           type="button"
           onClick={goPrev}
           aria-label="Previous milk variety"
-          className="absolute left-2 md:left-6 top-[56%] -translate-y-1/2 p-2 rounded-full hover:bg-white/60 transition-colors cursor-pointer"
+          className="absolute left-2 md:left-6 top-[56%] -translate-y-1/2 p-2 rounded-full hover:bg-white/75 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer"
         >
           <img
             src="/images/mlkleft.png"
             alt="Previous"
+            loading="lazy"
             className="w-8 h-8 md:w-10 md:h-10 object-contain"
           />
         </button>
@@ -126,11 +136,12 @@ export default function MilkCarousel() {
           type="button"
           onClick={goNext}
           aria-label="Next milk variety"
-          className="absolute right-2 md:right-6 top-[56%] -translate-y-1/2 p-2 rounded-full hover:bg-white/60 transition-colors cursor-pointer"
+          className="absolute right-2 md:right-6 top-[56%] -translate-y-1/2 p-2 rounded-full hover:bg-white/75 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer"
         >
           <img
             src="/images/mlkright.png"
             alt="Next"
+            loading="lazy"
             className="w-8 h-8 md:w-10 md:h-10 object-contain"
           />
         </button>
@@ -143,9 +154,9 @@ export default function MilkCarousel() {
               type="button"
               onClick={() => setActive(idx)}
               aria-label={`View ${s.name}`}
-              className={`h-2.5 rounded-full transition-all cursor-pointer ${
+              className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                 active === idx
-                  ? "w-7 bg-[#259821]"
+                  ? "w-8 bg-[#259821]"
                   : "w-2.5 bg-gray-400/60 hover:bg-[#259821]/60"
               }`}
             />
